@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumenora — Rituals for Radiant Skin & Hair</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #1E1420;
+    --plum: #2B0E2F;
+    --plum-deep: #1D0920;
+    --cream: #FFF8F0;
+    --rose: #FF4D6D;
+    --rose-soft: #FFE3E8;
+    --gold: #FFB627;
+    --gold-soft: #FFF1D6;
+    --verdant: #2FBF8F;
+    --verdant-soft: #DFF6EC;
+    --line: rgba(30,20,32,0.1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Sora', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,248,240,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:1.5rem;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .logo span{color:var(--rose);}
+  .nav-links{
+    display:flex; gap:34px; align-items:center;
+    font-size:0.92rem; font-weight:500;
+  }
+  .nav-links a{ position:relative; padding:4px 0; }
+  .nav-links a:after{
+    content:''; position:absolute; left:0; bottom:0; height:2px; width:0;
+    background:var(--rose); transition:width .25s ease;
+  }
+  .nav-links a:hover:after{width:100%;}
+  .nav-cta{
+    background:var(--plum); color:var(--cream);
+    padding:11px 22px; border-radius:100px;
+    font-size:0.88rem; font-weight:600;
+    transition:transform .2s ease, background .2s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--rose); transform:translateY(-1px);}
+  .menu-toggle{display:none; font-size:1.6rem; background:none; border:none; cursor:pointer; color:var(--plum);}
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .menu-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--plum);
+    color:var(--cream);
+    position:relative;
+    overflow:hidden;
+    padding:96px 0 0;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr;
+    align-items:center; gap:40px;
+    position:relative; z-index:2;
+  }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero-eyebrow{ color:var(--gold); margin-bottom:22px; display:flex; align-items:center; gap:10px;}
+  .hero-eyebrow:before{ content:''; width:26px; height:1px; background:var(--gold); display:inline-block;}
+  .hero h1{
+    font-size:clamp(2.6rem, 5.4vw, 4.4rem);
+    line-height:1.03;
+    font-weight:600;
+  }
+  .hero h1 em{ font-style:italic; color:var(--rose);}
+  .hero p.lead{
+    margin-top:26px; font-size:1.12rem; max-width:460px;
+    color:rgba(255,248,240,0.78);
+  }
+  .hero-actions{ margin-top:38px; display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:15px 30px; border-radius:100px;
+    font-weight:600; font-size:0.95rem;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{ background:var(--rose); color:var(--cream); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 26px rgba(255,77,109,0.35);}
+  .btn-ghost{ border-color:rgba(255,248,240,0.35); color:var(--cream);}
+  .btn-ghost:hover{ border-color:var(--cream); background:rgba(255,248,240,0.08);}
+  .btn-dark{ background:var(--plum); color:var(--cream);}
+  .btn-dark:hover{ transform:translateY(-2px); box-shadow:0 10px 26px rgba(43,14,47,0.3);}
+
+  .hero-visual{ position:relative; height:420px; }
+  .stone{
+    position:absolute; border-radius:58% 42% 61% 39% / 46% 55% 45% 54%;
+  }
+  .stone-1{ width:280px; height:340px; background:linear-gradient(155deg, var(--rose), #ff8095); top:10px; right:40px; box-shadow:0 40px 70px -20px rgba(255,77,109,0.5);}
+  .stone-2{ width:170px; height:200px; background:linear-gradient(155deg, var(--gold), #ffd27a); bottom:0; left:10px; box-shadow:0 30px 50px -18px rgba(255,182,39,0.45);}
+  .stone-3{ width:120px; height:140px; background:linear-gradient(155deg, var(--verdant), #7fe0bc); top:210px; left:120px; box-shadow:0 24px 40px -14px rgba(47,191,143,0.45);}
+  @media (max-width:900px){ .hero-visual{height:300px;} .stone-1{width:210px; height:260px; right:10px;} }
+
+  .hero-wave{
+    display:block; width:100%; height:auto; margin-top:70px;
+  }
+
+  /* ---------- STRIP ---------- */
+  .trust-strip{
+    background:var(--cream); border-bottom:1px solid var(--line);
+    padding:20px 0;
+  }
+  .trust-strip .wrap{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px 40px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.74rem;
+    letter-spacing:0.08em; text-transform:uppercase; color:rgba(30,20,32,0.55);
+  }
+
+  /* ---------- PILLARS ---------- */
+  .pillars{ padding:110px 0 60px; }
+  .section-head{ max-width:640px; margin-bottom:64px; }
+  .section-head .eyebrow{ color:var(--rose); margin-bottom:16px; }
+  .section-head h2{ font-size:clamp(2rem, 3.6vw, 2.8rem); }
+  .section-head p{ margin-top:18px; color:rgba(30,20,32,0.68); font-size:1.05rem; max-width:560px;}
+
+  .pillar-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;
+  }
+  @media (max-width:900px){ .pillar-grid{grid-template-columns:1fr;} }
+
+  .pillar-card{
+    border-radius:28px; padding:38px 32px 34px;
+    position:relative; overflow:hidden;
+    min-height:400px; display:flex; flex-direction:column;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .pillar-card:hover{ transform:translateY(-6px); }
+  .pillar-1{ background:var(--rose-soft); }
+  .pillar-2{ background:var(--verdant-soft); }
+  .pillar-3{ background:var(--gold-soft); }
+
+  .pillar-icon{
+    width:60px; height:60px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:28px;
+  }
+  .pillar-1 .pillar-icon{ background:var(--rose); }
+  .pillar-2 .pillar-icon{ background:var(--verdant); }
+  .pillar-3 .pillar-icon{ background:var(--gold); }
+  .pillar-icon svg{ width:28px; height:28px; stroke:var(--cream); }
+
+  .pillar-card .eyebrow{ opacity:0.6; margin-bottom:8px;}
+  .pillar-card h3{ font-size:1.5rem; margin-bottom:14px; }
+  .pillar-card p{ color:rgba(30,20,32,0.7); font-size:0.96rem; flex-grow:1; }
+  .pillar-card .pillar-link{
+    margin-top:22px; font-weight:600; font-size:0.9rem;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .pillar-1 .pillar-link{ color:#C61B3E; }
+  .pillar-2 .pillar-link{ color:#1E8A65; }
+  .pillar-3 .pillar-link{ color:#B0790C; }
+  .pillar-link svg{ width:16px; height:16px; transition:transform .2s ease;}
+  .pillar-card:hover .pillar-link svg{ transform:translateX(4px); }
+
+  /* ---------- PRODUCTS ---------- */
+  .products{ padding:100px 0; background:var(--plum-deep); color:var(--cream); }
+  .products .section-head .eyebrow{ color:var(--gold); }
+  .products .section-head p{ color:rgba(255,248,240,0.65); }
+  .products .section-head h2{ color:var(--cream); }
+
+  .product-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:24px;
+  }
+  @media (max-width:980px){ .product-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .product-grid{grid-template-columns:1fr;} }
+
+  .product-card{
+    background:rgba(255,248,240,0.04);
+    border:1px solid rgba(255,248,240,0.12);
+    border-radius:20px; overflow:hidden;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .product-card:hover{ transform:translateY(-5px); border-color:rgba(255,248,240,0.3); }
+  .product-image{
+    aspect-ratio:1/1; position:relative;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .product-image svg{ width:46%; height:46%; opacity:0.92; }
+  .tag-rose{ background:linear-gradient(150deg,#3a1420,#5c1c2e); }
+  .tag-verdant{ background:linear-gradient(150deg,#0f3327,#155039); }
+  .tag-gold{ background:linear-gradient(150deg,#3a2a08,#5c410c); }
+
+  .product-badge{
+    position:absolute; top:14px; left:14px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.66rem;
+    letter-spacing:0.08em; text-transform:uppercase;
+    padding:5px 10px; border-radius:100px;
+    background:rgba(255,248,240,0.14); color:var(--cream);
+  }
+  .product-info{ padding:20px 20px 24px; }
+  .product-info .p-name{ font-family:'Fraunces', serif; font-size:1.08rem; margin-bottom:4px; }
+  .product-info .p-desc{ font-size:0.85rem; color:rgba(255,248,240,0.6); margin-bottom:14px; }
+  .product-info .p-row{ display:flex; align-items:center; justify-content:space-between; }
+  .p-price{ font-weight:600; font-family:'IBM Plex Mono', monospace; font-size:0.92rem; }
+  .p-add{
+    font-size:0.78rem; font-weight:600; padding:9px 16px;
+    border-radius:100px; background:var(--rose); color:var(--cream);
+    transition:background .2s ease;
+  }
+  .p-add:hover{ background:var(--gold); color:var(--plum-deep); }
+
+  .products-footer{ text-align:center; margin-top:56px; }
+
+  /* ---------- RITUAL / ABOUT ---------- */
+  .about{ padding:110px 0; }
+  .about-grid{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center;
+  }
+  @media (max-width:900px){ .about-grid{grid-template-columns:1fr; gap:40px;} }
+  .about-visual{
+    aspect-ratio:4/5; border-radius:32px;
+    background:linear-gradient(165deg, var(--rose) 0%, var(--gold) 55%, var(--verdant) 100%);
+    position:relative; overflow:hidden;
+  }
+  .about-visual .ring{
+    position:absolute; border-radius:50%; border:1.5px solid rgba(255,248,240,0.5);
+  }
+  .about-visual .ring-1{ width:70%; height:70%; top:15%; left:15%; }
+  .about-visual .ring-2{ width:46%; height:46%; top:27%; left:27%; }
+  .about h2{ font-size:clamp(2rem, 3.4vw, 2.7rem); margin-bottom:24px; }
+  .about p{ color:rgba(30,20,32,0.72); margin-bottom:18px; font-size:1.02rem; }
+  .about-stats{ display:flex; gap:44px; margin-top:38px; flex-wrap:wrap; }
+  .about-stats .stat-num{ font-family:'Fraunces', serif; font-size:2.1rem; font-weight:600; color:var(--rose);}
+  .about-stats .stat-label{ font-family:'IBM Plex Mono', monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:rgba(30,20,32,0.55); margin-top:4px;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{ background:var(--rose-soft); padding:100px 0; }
+  .t-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  @media (max-width:900px){ .t-grid{grid-template-columns:1fr;} }
+  .t-card{ background:var(--cream); border-radius:22px; padding:32px; }
+  .t-stars{ color:var(--gold); font-size:0.95rem; letter-spacing:2px; margin-bottom:16px;}
+  .t-quote{ font-family:'Fraunces', serif; font-size:1.08rem; font-style:italic; line-height:1.5; margin-bottom:20px;}
+  .t-name{ font-weight:600; font-size:0.88rem; }
+  .t-role{ font-size:0.8rem; color:rgba(30,20,32,0.55); }
+
+  /* ---------- NEWSLETTER ---------- */
+  .newsletter{ padding:100px 0; text-align:center; }
+  .newsletter h2{ font-size:clamp(1.9rem,3.4vw,2.6rem); max-width:600px; margin:0 auto 18px; }
+  .newsletter p{ color:rgba(30,20,32,0.65); max-width:480px; margin:0 auto 34px; }
+  .newsletter-form{
+    display:flex; max-width:440px; margin:0 auto; gap:10px; flex-wrap:wrap; justify-content:center;
+  }
+  .newsletter-form input{
+    flex:1; min-width:220px; padding:16px 20px; border-radius:100px;
+    border:1px solid rgba(30,20,32,0.18); font-family:'Sora', sans-serif; font-size:0.95rem;
+    background:var(--cream);
+  }
+  .newsletter-form input:focus{ outline:2px solid var(--rose); outline-offset:2px; }
+  .newsletter-form button{ border:none; cursor:pointer; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background:var(--plum); color:rgba(255,248,240,0.75); padding:70px 0 30px; }
+  .footer-grid{
+    display:grid; grid-template-columns:1.4fr repeat(3, 1fr); gap:40px;
+    padding-bottom:50px; border-bottom:1px solid rgba(255,248,240,0.12);
+  }
+  @media (max-width:760px){ .footer-grid{grid-template-columns:1fr 1fr; row-gap:36px;} }
+  .footer-logo{ font-family:'Fraunces', serif; font-size:1.4rem; color:var(--cream); margin-bottom:14px;}
+  .footer-grid p{ font-size:0.9rem; max-width:260px; }
+  .footer-col h4{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); margin-bottom:18px;}
+  .footer-col a{ display:block; font-size:0.9rem; margin-bottom:12px; color:rgba(255,248,240,0.75); transition:color .2s ease;}
+  .footer-col a:hover{ color:var(--cream); }
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+    padding-top:26px; font-size:0.8rem; color:rgba(255,248,240,0.5);
+  }
+  .footer-social{ display:flex; gap:16px; }
+
+  .fade-up{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .fade-up.visible{ opacity:1; transform:none; }
+
+  :focus-visible{ outline:2px solid var(--rose); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo">Lumen<span>ora</span></a>
+    <div class="nav-links">
+      <a href="#pillars">Shop</a>
+      <a href="#products">Bestsellers</a>
+      <a href="#about">Our Ritual</a>
+      <a href="#testimonials">Reviews</a>
+    </div>
+    <a href="#newsletter" class="nav-cta">Get 10% Off</a>
+    <button class="menu-toggle" aria-label="Open menu">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-eyebrow eyebrow">Skin &amp; hair rituals, refined</div>
+      <h1>Radiance is a <em>ritual</em>,<br> not an accident.</h1>
+      <p class="lead">Lumenora designs facial tools and targeted formulas that turn five quiet minutes a day into visibly stronger hair, clearer skin, and a routine you actually look forward to.</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-primary">Shop Bestsellers</a>
+        <a href="#pillars" class="btn btn-ghost">Explore Collections</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="stone stone-1"></div>
+      <div class="stone stone-2"></div>
+      <div class="stone stone-3"></div>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none">
+    <path d="M0,32 C240,80 480,0 720,28 C960,56 1200,88 1440,40 L1440,90 L0,90 Z" fill="#FFF8F0"></path>
+  </svg>
+</section>
+
+<div class="trust-strip">
+  <div class="wrap">
+    <span>Dermatologist-informed formulas</span>
+    <span>Cruelty-free, always</span>
+    <span>Small-batch production</span>
+    <span>30-day glow guarantee</span>
+  </div>
+</div>
+
+<section class="pillars" id="pillars">
+  <div class="wrap">
+    <div class="section-head fade-up">
+      <div class="eyebrow">Three collections</div>
+      <h2>A routine built in layers.</h2>
+      <p>Each collection targets a specific concern, so you can build a routine as light or as complete as your skin and schedule call for.</p>
+    </div>
+    <div class="pillar-grid">
+      <div class="pillar-card pillar-1 fade-up">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 2 7 6 7 10a7 7 0 0 1-14 0c0-4 3-8 7-10z"/></svg>
+        </div>
+        <div class="eyebrow">Collection 01</div>
+        <h3>Gua Sha &amp; Facial Tools</h3>
+        <p>Hand-shaped stone tools engineered to contour, de-puff, and encourage circulation with every stroke. Built to fit the hand as naturally as it fits the face.</p>
+        <a href="#products" class="pillar-link">Shop tools <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="pillar-card pillar-2 fade-up">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11a8 8 0 0 1 16 0c0 6.5-8 11-8 11z"/><path d="M12 6v9"/></svg>
+        </div>
+        <div class="eyebrow">Collection 02</div>
+        <h3>Hair Growth</h3>
+        <p>Scalp serums and treatments formulated to support thicker, stronger-looking strands from the root, backed by consistent, visible results over time.</p>
+        <a href="#products" class="pillar-link">Shop hair care <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="pillar-card pillar-3 fade-up">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="eyebrow">Collection 03</div>
+        <h3>Dark Spot Care</h3>
+        <p>Targeted brightening formulas that work on discoloration and uneven tone, so skin looks clearer and more even with every application.</p>
+        <a href="#products" class="pillar-link">Shop skincare <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="wrap">
+    <div class="section-head fade-up">
+      <div class="eyebrow">Bestsellers</div>
+      <h2>Reach for these first.</h2>
+      <p>The routine-starters our community reorders most. Swap in your own product photography any time — these are ready-to-replace placeholders.</p>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card fade-up">
+        <div class="product-image tag-rose">
+          <span class="product-badge">Gua Sha</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF8FA3" stroke-width="1.2"><path d="M12 3c4.5 2.2 7.5 6.4 7.5 10.6A7.5 7.5 0 0 1 4.5 13.6C4.5 9.4 7.5 5.2 12 3z"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="p-name">Rose Quartz Contour Stone</div>
+          <div class="p-desc">Cooling gua sha for daily depuffing</div>
+          <div class="p-row"><span class="p-price">$38.00</span><a href="https://wa.me/2349018581848?text=Hi%2C%20I%27d%20like%20to%20order%20the%20Rose%20Quartz%20Contour%20Stone%20(%2438.00)." target="_blank" rel="noopener" class="p-add">Order Now</a></div>
+        </div>
+      </div>
+
+      <div class="product-card fade-up">
+        <div class="product-image tag-rose">
+          <span class="product-badge">Facial Tools</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF8FA3" stroke-width="1.2"><ellipse cx="12" cy="12" rx="9" ry="6"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="p-name">Jade Roller Duo</div>
+          <div class="p-desc">Dual-head roller for face &amp; eye contour</div>
+          <div class="p-row"><span class="p-price">$32.00</span><a href="https://wa.me/2349018581848?text=Hi%2C%20I%27d%20like%20to%20order%20the%20Jade%20Roller%20Duo%20(%2432.00)." target="_blank" rel="noopener" class="p-add">Order Now</a></div>
+        </div>
+      </div>
+
+      <div class="product-card fade-up">
+        <div class="product-image tag-verdant">
+          <span class="product-badge">Hair Growth</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8FE8C7" stroke-width="1.2"><path d="M12 21s-7-4-7-10a7 7 0 0 1 14 0c0 6-7 10-7 10z"/><path d="M12 5v11"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="p-name">Root Renewal Scalp Serum</div>
+          <div class="p-desc">Nightly treatment for thicker-looking hair</div>
+          <div class="p-row"><span class="p-price">$46.00</span><a href="https://wa.me/2349018581848?text=Hi%2C%20I%27d%20like%20to%20order%20the%20Root%20Renewal%20Scalp%20Serum%20(%2446.00)." target="_blank" rel="noopener" class="p-add">Order Now</a></div>
+        </div>
+      </div>
+
+      <div class="product-card fade-up">
+        <div class="product-image tag-gold">
+          <span class="product-badge">Dark Spot Care</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FFD27A" stroke-width="1.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="p-name">Luminous Spot Corrector</div>
+          <div class="p-desc">Nightly serum for visible dark spots</div>
+          <div class="p-row"><span class="p-price">$44.00</span><a href="https://wa.me/2349018581848?text=Hi%2C%20I%27d%20like%20to%20order%20the%20Luminous%20Spot%20Corrector%20(%2444.00)." target="_blank" rel="noopener" class="p-add">Order Now</a></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="products-footer fade-up">
+      <a href="#" class="btn btn-primary">View Full Shop</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual fade-up" aria-hidden="true">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+    </div>
+    <div class="fade-up">
+      <div class="eyebrow" style="color:var(--rose); margin-bottom:16px;">Our Ritual</div>
+      <h2>Slower mornings.<br>Sharper results.</h2>
+      <p>Lumenora started with a simple observation: the best skincare and hair care habits are the ones people actually keep. So every tool and formula we make is designed to fit into a real routine, not replace it.</p>
+      <p>We work with formulators and toolmakers who share that standard, testing each product for months before it earns the Lumenora name. The result is a lineup that's small by design, and effective by proof.</p>
+      <div class="about-stats">
+        <div><div class="stat-num">3</div><div class="stat-label">Core collections</div></div>
+        <div><div class="stat-num">98%</div><div class="stat-label">Would repurchase</div></div>
+        <div><div class="stat-num">30</div><div class="stat-label">Day glow guarantee</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="wrap">
+    <div class="section-head fade-up">
+      <div class="eyebrow" style="color:#C61B3E;">Reviews</div>
+      <h2>From routines like yours.</h2>
+    </div>
+    <div class="t-grid">
+      <div class="t-card fade-up">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">My under-eye puffiness has genuinely changed since I started using the contour stone every morning.</div>
+        <div class="t-name">Amara O.</div>
+        <div class="t-role">Gua Sha &amp; Facial Tools</div>
+      </div>
+      <div class="t-card fade-up">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">Three months into the scalp serum and my hairline has visibly filled in. Worth every reminder to keep at it.</div>
+        <div class="t-name">Temitope A.</div>
+        <div class="t-role">Hair Growth</div>
+      </div>
+      <div class="t-card fade-up">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">The spot corrector is the first product that's actually faded my dark marks instead of just hiding them.</div>
+        <div class="t-name">Ijeoma K.</div>
+        <div class="t-role">Dark Spot Care</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter" id="newsletter">
+  <div class="wrap fade-up">
+    <div class="eyebrow" style="color:var(--rose); margin-bottom:16px;">Stay in the loop</div>
+    <h2>Get 10% off your first order.</h2>
+    <p>Join the Lumenora list for early access to new launches, routine tips, and members-only offers.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="Your email address" aria-label="Email address" required>
+      <button type="submit" class="btn btn-dark">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Lumenora</div>
+        <p>Rituals for radiant skin and hair — thoughtfully formulated, built to last.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#pillars">Gua Sha &amp; Tools</a>
+        <a href="#pillars">Hair Growth</a>
+        <a href="#pillars">Dark Spot Care</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">Our Ritual</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Shipping &amp; Returns</a>
+        <a href="#">FAQs</a>
+        <a href="#newsletter">Newsletter</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lumenora. All rights reserved.</span>
+      <div class="footer-social">
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
